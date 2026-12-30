@@ -1,0 +1,57 @@
+[project]
+name = "drevenka-api"
+version = "1.0.0"
+description = "Sklad pro malý e-shop: API a aplikační logika"
+requires-python = ">=3.13"
+dependencies = [
+    "alembic>=1.16",
+    "email-validator>=2.2",
+    "fastapi>=0.120",
+    "psycopg[binary]>=3.2",
+    "pydantic-settings>=2.10",
+    "sqlalchemy>=2.0.40",
+    "tzdata>=2025.2",
+    "uvicorn>=0.35",
+]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.28",
+    "import-linter>=2.3",
+    "pytest>=8.4",
+    "ruff>=0.12",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+# Depends() a Query() v hlavičce endpointu je běžný zápis FastAPI
+ignore = ["B008"]
+
+# Závislosti mezi vrstvami vedou jen jedním směrem: api -> services -> db.
+# Kontroluje se testem tests/unit/test_architecture.py.
+[tool.importlinter]
+root_package = "app"
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "Vrstvy: api -> services -> db"
+type = "layers"
+layers = ["app.api", "app.services", "app.db"]
+
+[[tool.importlinter.contracts]]
+name = "API nesahá na databázi ani na SQL"
+type = "forbidden"
+source_modules = ["app.api"]
+forbidden_modules = ["app.db", "sqlalchemy", "psycopg"]
+allow_indirect_imports = true

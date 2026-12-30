@@ -7,10 +7,10 @@ Pracovní seznam. Odškrtnuto = hotové a vyzkoušené.
 - [x] Rozhodnutí k otevřeným bodům klienta (README, oddíl Rozhodnutí)
 
 ## 2. Databáze
-- [ ] Modely: kategorie, produkt, sklad, zásoba, pohyb, zákazník, objednávka, položka, událost objednávky
-- [ ] M:N produkt a kategorie, M:N objednávka a produkt (s množstvím a cenou)
-- [ ] Verzované migrace (Alembic)
-- [ ] Pojistky v databázi: zásoba nesmí pod nulu, pohyby nejde přepsat ani smazat
+- [x] Modely: kategorie, produkt, sklad, zásoba, pohyb, zákazník, objednávka, položka, událost objednávky
+- [x] M:N produkt a kategorie, M:N objednávka a produkt (s množstvím a cenou)
+- [x] Verzované migrace (Alembic)
+- [x] Pojistky v databázi: zásoba nesmí pod nulu, pohyby nejde přepsat ani smazat
 
 ## 3. Aplikační logika
 - [ ] Produkty a kategorie, zákazníci (bez mazání)
