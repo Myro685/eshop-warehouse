@@ -28,6 +28,7 @@ package = false
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
+filterwarnings = ["ignore:Using `httpx` with"]
 
 [tool.ruff]
 line-length = 100
@@ -37,6 +38,9 @@ target-version = "py313"
 select = ["E", "F", "I", "UP", "B"]
 # Depends() a Query() v hlavičce endpointu je běžný zápis FastAPI
 ignore = ["B008"]
+
+[tool.ruff.lint.per-file-ignores]
+"app/seed.py" = ["E501"]  # tabulka produktů je čitelnější na dlouhých řádcích
 
 # Závislosti mezi vrstvami vedou jen jedním směrem: api -> services -> db.
 # Kontroluje se testem tests/unit/test_architecture.py.
