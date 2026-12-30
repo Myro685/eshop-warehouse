@@ -222,6 +222,18 @@ class Order(Base):
     def total(self) -> Decimal:
         return sum((item.unit_price * item.quantity for item in self.items), Decimal(0))
 
+    @property
+    def balance(self) -> Decimal:
+        """Kolik zbývá vyrovnat: kladné = zákazník doplatí, záporné = vracíme.
+
+        U nezaplacené objednávky nula, tam se teprve čeká na platbu.
+        """
+        if self.status == OrderStatus.NEW:
+            return Decimal(0)
+        if self.status == OrderStatus.CANCELLED:
+            return -self.paid_amount
+        return self.total - self.paid_amount
+
 
 class OrderItem(Base):
     """Vazba M:N mezi objednávkou a produktem, navíc s množstvím a cenou při prodeji."""
