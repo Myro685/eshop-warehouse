@@ -1,0 +1,21 @@
+# tajné údaje
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+.import_linter_cache/
+*.egg-info/
+
+# Node
+node_modules/
+dist/
+*.tsbuildinfo
+
+# systém a editory
+.DS_Store
+.idea/
+.vscode/
