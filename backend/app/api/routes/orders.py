@@ -33,7 +33,7 @@ def list_orders(
     customer_id: QueryId = None,
     product_id: QueryId = None,
     search: str | None = None,
-    limit: Annotated[int, Query(ge=1, le=200)] = 50,
+    limit: Annotated[int, Query(ge=1, le=1000)] = 50,
     offset: Annotated[int, Query(ge=0)] = 0,
 ):
     orders, total = services.orders.list_orders(
