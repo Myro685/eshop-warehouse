@@ -1,0 +1,80 @@
+# Celá aplikace: docker compose up
+# Testy backendu: docker compose --profile test run --rm --build tests
+
+name: drevenka
+
+x-database: &database
+  POSTGRES_USER: ${POSTGRES_USER:?Chybí soubor .env, zkopírujte ho z .env.example}
+  POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Chybí soubor .env, zkopírujte ho z .env.example}
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      <<: *database
+      POSTGRES_DB: ${POSTGRES_DB}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h localhost -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  api:
+    build:
+      context: backend
+      target: production
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+      SEED_DEMO: ${SEED_DEMO:-false}
+    ports:
+      - "127.0.0.1:${API_PORT:-8000}:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as r; r.urlopen('http://localhost:8000/api/health')"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  web:
+    build: frontend
+    ports:
+      - "${WEB_PORT:-8080}:80"
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # Testy mají vlastní databázi v paměti, na data aplikace nesáhnou.
+  db-test:
+    image: postgres:16-alpine
+    profiles: [test]
+    environment:
+      <<: *database
+      POSTGRES_DB: drevenka_test
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h localhost -U $$POSTGRES_USER -d drevenka_test"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+  tests:
+    build:
+      context: backend
+      target: test
+    profiles: [test]
+    environment:
+      TEST_DATABASE_URL: postgresql+psycopg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db-test:5432/drevenka_test
+    depends_on:
+      db-test:
+        condition: service_healthy
+
+volumes:
+  db-data:
