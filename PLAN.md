@@ -13,21 +13,21 @@ Pracovní seznam. Odškrtnuto = hotové a vyzkoušené.
 - [x] Pojistky v databázi: zásoba nesmí pod nulu, pohyby nejde přepsat ani smazat
 
 ## 3. Aplikační logika
-- [ ] Produkty a kategorie, zákazníci (bez mazání)
-- [ ] Příjem, přesun, inventura; každá změna zapíše pohyb
-- [ ] Objednávka: rezervace, odmítnutí při nedostatku, změna, platba, zrušení
-- [ ] Expedice: návrh, ze kterého skladu brát, a výdej
-- [ ] Co doobjednat, obrat po kategoriích za měsíc
+- [x] Produkty a kategorie, zákazníci (bez mazání)
+- [x] Příjem, přesun, inventura; každá změna zapíše pohyb
+- [x] Objednávka: rezervace, odmítnutí při nedostatku, změna, platba, zrušení
+- [x] Expedice: návrh, ze kterého skladu brát, a výdej
+- [x] Co doobjednat, obrat po kategoriích za měsíc
 
 ## 4. API
-- [ ] REST nad službami, srozumitelné chyby
-- [ ] Ukázková data (syntetická)
+- [x] REST nad službami, srozumitelné chyby
+- [x] Ukázková data (syntetická)
 
 ## 5. Testy
-- [ ] Jednotkové testy pravidel
-- [ ] Integrační testy proti PostgreSQL
-- [ ] Souběh: dvě objednávky na poslední kus
-- [ ] Kontrola směru závislostí mezi vrstvami
+- [x] Jednotkové testy pravidel
+- [x] Integrační testy proti PostgreSQL
+- [x] Souběh: dvě objednávky na poslední kus
+- [x] Kontrola směru závislostí mezi vrstvami
 
 ## 6. Rozhraní
 - [ ] Přehled, produkty, objednávky, zákazníci, sklad (příjem, přesun, inventura, pohyby), obrat
