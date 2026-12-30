@@ -28,10 +28,11 @@ Pracovní seznam. Odškrtnuto = hotové a vyzkoušené.
 - [x] Integrační testy proti PostgreSQL
 - [x] Souběh: dvě objednávky na poslední kus
 - [x] Kontrola směru závislostí mezi vrstvami
+- [x] Požadavky klienta naklikané v prohlížeči (e2e)
 
 ## 6. Rozhraní
-- [ ] Přehled, produkty, objednávky, zákazníci, sklad (příjem, přesun, inventura, pohyby), obrat
-- [ ] Použitelné na mobilu
+- [x] Přehled, produkty, objednávky, zákazníci, sklad (příjem, přesun, inventura, pohyby), obrat
+- [x] Použitelné na mobilu
 
 ## 7. Odevzdání
 - [ ] `docker compose up` z čistého klonu
