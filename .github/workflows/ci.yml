@@ -1,0 +1,33 @@
+# Při každém pushi ověří, že aplikace jde spustit podle README a že testy procházejí.
+name: Kontrola
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    name: Testy backendu
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cp .env.example .env
+      - run: docker compose --profile test run --rm --build tests
+
+  aplikace:
+    name: docker compose up a testy v prohlížeči
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cp .env.example .env
+      - run: docker compose up --build --detach --wait --wait-timeout 180
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -r e2e/requirements.txt && playwright install --with-deps chromium
+      - run: pytest e2e --base-url http://localhost:8080
+      - run: docker compose logs
+        if: failure()
