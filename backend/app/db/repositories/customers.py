@@ -4,7 +4,7 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app.db.models import Customer
-from app.db.repositories.search import matches
+from app.db.repositories.search import czech_order, matches
 
 
 class CustomerRepository:
@@ -25,7 +25,7 @@ class CustomerRepository:
     def list_customers(
         self, search: str | None = None, include_inactive: bool = False
     ) -> list[Customer]:
-        query = select(Customer).order_by(Customer.name)
+        query = select(Customer).order_by(czech_order(Customer.name))
         if search:
             query = query.where(matches(search, Customer.name, Customer.email, Customer.phone))
         if not include_inactive:

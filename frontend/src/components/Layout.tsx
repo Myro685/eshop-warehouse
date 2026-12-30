@@ -67,7 +67,11 @@ function NavItem({ item }: { item: Item }) {
 
 export function Layout() {
   const { pathname } = useLocation();
-  useEffect(() => window.scrollTo(0, 0), [pathname]);
+  useEffect(() => {
+    // Složené závorky jsou nutné: nový Chrome vrací ze scrollTo Promise a React
+    // by ho považoval za úklidovou funkci a spadl.
+    window.scrollTo(0, 0);
+  }, [pathname]);
 
   return (
     <div className="shell">

@@ -472,8 +472,12 @@ td.num .tag {
 .plain-list li:last-child {
   border-bottom: 0;
 }
-.plain-list li > :last-child {
+.plain-list:not(.order-list) li > :last-child {
   margin-left: auto;
+}
+.order-list li {
+  display: grid;
+  grid-template-columns: 1fr auto;
 }
 .plain-list + .button {
   margin-top: 0.75rem;
@@ -557,8 +561,9 @@ dd {
   position: relative;
   display: flex;
   width: 100%;
-  max-width: 240px;
+  max-width: 312px;
   height: 20px;
+  overflow: hidden;
   background: linear-gradient(var(--line), var(--line)) bottom / 100% 1px no-repeat;
 }
 .stock-bar i {
@@ -567,9 +572,14 @@ dd {
   margin: 3px 0 1px;
   background: repeating-linear-gradient(90deg, var(--color) 0 3px, transparent 3px 4px);
 }
-.stock-bar[data-cut="true"] {
-  overflow: hidden;
-  mask: linear-gradient(90deg, #000 85%, transparent);
+.stock-bar em {
+  position: absolute;
+  right: 0;
+  padding: 0 0 0 0.4rem;
+  background: var(--surface);
+  font-size: 0.85rem;
+  font-style: normal;
+  line-height: 20px;
 }
 .stock-bar .reserved {
   position: absolute;
@@ -859,6 +869,7 @@ dialog form > .actions {
     border: 0;
     text-align: left;
     white-space: normal;
+    overflow-wrap: anywhere;
   }
   table.stack td[data-label] {
     display: flex;

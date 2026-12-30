@@ -62,7 +62,7 @@ export function TurnoverPage() {
                       <td className="num">{category.pieces}</td>
                       <td className="num">
                         {Number(data.total) > 0
-                          ? `${Math.round((Number(category.amount) / Number(data.total)) * 100)} %`
+                          ? `${Math.round((Number(category.amount) / Number(data.total)) * 100)}\u00a0%`
                           : ""}
                       </td>
                     </tr>

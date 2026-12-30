@@ -47,9 +47,9 @@ PRODUCTS = [
     ("SAN-MINI", "Sáňky pro panenky", "Ohýbaný buk, délka 40 cm.", 260, 649, 5, None, (OUTDOOR,), 12, 15),
     ("KUC-SPOR", "Sporák s troubou", "Otočné knoflíky, výška 48 cm.", 980, 2390, 3, None, (KITCHEN,), 5, 5),
     ("KUC-NAD", "Sada nádobí", "Hrnec, pánev a tři pomůcky.", 165, 429, 8, None, (KITCHEN, GIFTS), 22, 6),
-    ("KUC-ZEL", "Krájecí zelenina", "Šest druhů na suchý zip, nožík a prkénko.", 140, 359, 10, None, (KITCHEN, GIFTS), 17, 0),
+    ("KUC-ZEL", "Krájecí zelenina", "Šest druhů na suchý zip, nožík a prkénko.", 140, 359, 14, None, (KITCHEN, GIFTS), 17, 0),
     ("KUC-DORT", "Narozeninový dort", "Šest dílků, svíčky, ozdoby.", 170, 439, 6, None, (KITCHEN, GIFTS), 15, 0),
-    ("CHR-KRO", "Chrastítko kroužky", "Tři kroužky z javoru, bez laku.", 48, 129, 15, None, (TODDLERS, GIFTS), 23, 0),
+    ("CHR-KRO", "Chrastítko kroužky", "Tři kroužky z javoru, bez laku.", 48, 129, 25, None, (TODDLERS, GIFTS), 23, 0),
 ]  # fmt: skip
 
 CUSTOMERS = [

@@ -115,3 +115,10 @@ def test_turnover_month_follows_czech_time(services, make_product, customer_id):
     ship_at(datetime(2026, 10, 31, 23, 30, tzinfo=UTC), customer_id, {product: 1})
     assert services.reports.turnover(2026, 10).total == 0
     assert services.reports.turnover(2026, 11).total == 100
+
+
+def test_products_are_sorted_by_czech_alphabet(services, make_product):
+    for name in ("Kroket", "Chrastítko", "Káča", "Hasiči", "Činka", "Cihla"):
+        make_product(name=name)
+    names = [p.product.name for p in services.catalog.list_products()]
+    assert names == ["Cihla", "Činka", "Hasiči", "Chrastítko", "Káča", "Kroket"]

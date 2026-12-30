@@ -9,12 +9,12 @@ import { formatMoney, formatMonth, pieces, plural } from "../format";
 function OrderList({ orders, empty }: { orders: OrderSummary[]; empty: string }) {
   if (orders.length === 0) return <p className="muted">{empty}</p>;
   return (
-    <ul className="plain-list">
+    <ul className="plain-list order-list">
       {orders.map((order) => (
         <li key={order.id}>
           <Link to={`/objednavky/${order.id}`}>{order.number}</Link>
-          <span>{order.customer.name}</span>
           <span className="num">{formatMoney(order.total)}</span>
+          <span>{order.customer.name}</span>
         </li>
       ))}
     </ul>

@@ -7,7 +7,7 @@ const COLORS = ["var(--blue)", "var(--yellow)", "var(--violet)", "var(--teal)"];
 export const warehouseColor = (index: number) => COLORS[index % COLORS.length];
 
 const PIECE = 4; // šířka jednoho kusu v pixelech
-const MAX_PIECES = 60; // delší řada se ořízne, přesné číslo je vždy vedle
+const MAX_PIECES = 70; // delší řada se ořízne a za ní je, kolik kusů se nevešlo
 
 /**
  * Zásoba jako řada kostek, jedna kostka = jeden kus. Barva říká sklad, vybledlé
@@ -18,7 +18,7 @@ export function StockBar({ overview }: { overview: ProductOverview }) {
   const free = Math.max(on_hand - reserved, 0);
   return (
     <div className="stock">
-      <div className="stock-bar" data-cut={on_hand > MAX_PIECES} aria-hidden>
+      <div className="stock-bar" aria-hidden>
         {stock.map(({ warehouse, quantity }, index) => (
           <i
             key={warehouse.id}
@@ -34,6 +34,7 @@ export function StockBar({ overview }: { overview: ProductOverview }) {
         {product.min_stock > 0 && product.min_stock <= MAX_PIECES && (
           <b className="minimum" style={{ left: product.min_stock * PIECE - 1 }} />
         )}
+        {on_hand > MAX_PIECES && <em>+{on_hand - MAX_PIECES}</em>}
       </div>
       <p className="stock-legend">
         {stock.map(({ warehouse, quantity }, index) => (

@@ -6,7 +6,7 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session, selectinload
 
 from app.db.models import Category, Product, product_category
-from app.db.repositories.search import matches
+from app.db.repositories.search import czech_order, matches
 
 
 class CatalogRepository:
@@ -31,7 +31,11 @@ class CatalogRepository:
         variant_group: str | None = None,
         include_inactive: bool = False,
     ) -> list[Product]:
-        query = select(Product).options(selectinload(Product.categories)).order_by(Product.name)
+        query = (
+            select(Product)
+            .options(selectinload(Product.categories))
+            .order_by(czech_order(Product.name))
+        )
         if search:
             query = query.where(matches(search, Product.name, Product.code))
         if category_id is not None:
@@ -75,7 +79,7 @@ class CatalogRepository:
             select(Category, func.count(product_category.c.product_id))
             .outerjoin(product_category)
             .group_by(Category.id)
-            .order_by(Category.name)
+            .order_by(czech_order(Category.name))
         )
         return [(category, count) for category, count in self.session.execute(query)]
 
