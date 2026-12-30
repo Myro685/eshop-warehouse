@@ -35,6 +35,7 @@ Pracovní seznam. Odškrtnuto = hotové a vyzkoušené.
 - [x] Použitelné na mobilu
 
 ## 7. Odevzdání
-- [ ] `docker compose up` z čistého klonu
-- [ ] Technická dokumentace, PDF v `docs/`
+- [x] `docker compose up` z čistého klonu (ověřuje GitHub při každém pushi)
+- [x] Návrh technické dokumentace, PDF v `docs/`
+- [ ] Doplnit žlutá místa v dokumentaci (obor, změny od klienta, vlastní podíl)
 - [ ] Pozvánka do repozitáře pro vyučujícího

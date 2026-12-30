@@ -142,9 +142,8 @@ class OrderService(Service):
                 changes.append(f"{product.name} {item.quantity} → {line.quantity} ks")
                 item.quantity = line.quantity
             if line.unit_price is not None and item.unit_price != line.unit_price:
-                changes.append(
-                    f"{product.name} cena {format_czk(item.unit_price)} → {format_czk(line.unit_price)}"
-                )
+                old, new = format_czk(item.unit_price), format_czk(line.unit_price)
+                changes.append(f"{product.name} cena {old} → {new}")
                 item.unit_price = line.unit_price
         for item in current.values():  # co v novém seznamu chybí, se odebere
             order.items.remove(item)
