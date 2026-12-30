@@ -33,6 +33,7 @@ from app.services.errors import (
 )
 from app.services.rules import (
     Pick,
+    format_czk,
     missing_quantities,
     picks_match_order,
     plan_picking,
@@ -141,7 +142,9 @@ class OrderService(Service):
                 changes.append(f"{product.name} {item.quantity} → {line.quantity} ks")
                 item.quantity = line.quantity
             if line.unit_price is not None and item.unit_price != line.unit_price:
-                changes.append(f"{product.name} cena {item.unit_price} → {line.unit_price} Kč")
+                changes.append(
+                    f"{product.name} cena {format_czk(item.unit_price)} → {format_czk(line.unit_price)}"
+                )
                 item.unit_price = line.unit_price
         for item in current.values():  # co v novém seznamu chybí, se odebere
             order.items.remove(item)
@@ -159,7 +162,7 @@ class OrderService(Service):
             raise RuleViolationError("Zaplatit jde jen nově přijatou objednávku.")
         order.status = OrderStatus.PAID
         order.paid_amount = order.total
-        self._log(order, OrderEventType.PAID, f"Zaplaceno {order.total} Kč")
+        self._log(order, OrderEventType.PAID, f"Zaplaceno {format_czk(order.total)}")
         self.commit()
         return order
 
@@ -170,7 +173,9 @@ class OrderService(Service):
         if balance == 0:
             raise RuleViolationError("Objednávka je vyrovnaná, není co doplatit ani vrátit.")
         order.paid_amount += balance
-        text = f"Doplaceno {balance} Kč" if balance > 0 else f"Vráceno {-balance} Kč"
+        text = (
+            f"Doplaceno {format_czk(balance)}" if balance > 0 else f"Vráceno {format_czk(-balance)}"
+        )
         self._log(order, OrderEventType.SETTLED, text)
         self.commit()
         return order

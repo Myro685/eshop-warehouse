@@ -10,6 +10,7 @@ from app.services.rules import (
     Pick,
     StockStatus,
     day_bounds,
+    format_czk,
     missing_quantities,
     month_bounds,
     picks_match_order,
@@ -124,6 +125,14 @@ class TestOrderAmounts:
     )
     def test_balance(self, status, paid, balance):
         assert self.order(status, paid).balance == balance
+
+
+@pytest.mark.parametrize(
+    ("amount", "text"),
+    [("5940.00", "5 940 Kč"), ("89.90", "89,90 Kč"), ("1234567.50", "1 234 567,50 Kč")],
+)
+def test_format_czk(amount, text):
+    assert format_czk(Decimal(amount)).replace("\N{NO-BREAK SPACE}", " ") == text
 
 
 class TestDates:

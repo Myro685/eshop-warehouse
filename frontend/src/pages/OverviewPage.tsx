@@ -48,8 +48,10 @@ export function OverviewPage() {
                   {products.map((overview) => (
                     <li key={overview.product.id} className={`edge-${overview.status}`}>
                       <div>
-                        <Link to={`/produkty/${overview.product.id}`}>{overview.product.name}</Link>
-                        <StockTag status={overview.status} />
+                        <div className="name-and-tag">
+                          <Link to={`/produkty/${overview.product.id}`}>{overview.product.name}</Link>
+                          <StockTag status={overview.status} />
+                        </div>
                         <p>
                           Volných {Math.max(overview.available, 0)}, minimum{" "}
                           {overview.product.min_stock}. Chybí{" "}

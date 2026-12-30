@@ -8,6 +8,7 @@ from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta
 from datetime import time as day_time
+from decimal import Decimal
 from zoneinfo import ZoneInfo
 
 PRAGUE = ZoneInfo("Europe/Prague")
@@ -93,6 +94,12 @@ def picks_match_order(requested: Mapping[int, int], picks: Iterable[Pick]) -> bo
             return False
         picked[pick.product_id] = picked.get(pick.product_id, 0) + pick.quantity
     return picked == dict(requested)
+
+
+def format_czk(amount: Decimal) -> str:
+    """5940.00 -> 5 940 Kč, 89.90 -> 89,90 Kč"""
+    text = f"{amount:,.2f}".removesuffix(".00")
+    return text.replace(",", "\N{NO-BREAK SPACE}").replace(".", ",") + "\N{NO-BREAK SPACE}Kč"
 
 
 def month_bounds(year: int, month: int) -> tuple[datetime, datetime]:

@@ -42,7 +42,7 @@ PRODUCTS = [
     ("LET-DVOJ", "Letadlo dvouplošník", "Otočná vrtule.", 120, 299, 6, None, (VEHICLES, GIFTS), 20, 0),
     ("ODR-3K", "Odrážedlo tříkolka", "Nosnost 25 kg, výška sedla 26 cm.", 690, 1690, 4, None, (VEHICLES, TODDLERS, OUTDOOR), 6, 10),
     ("HOU-ZAV", "Závěsná houpačka", "Sedák z jasanu, lana 2 metry.", 280, 690, 6, None, (OUTDOOR,), 4, 22),
-    ("KRO-KUZ", "Kroket pro děti", "Čtyři paličky, čtyři koule, deset branek.", 410, 990, 4, None, (OUTDOOR,), 2, 16),
+    ("KRO-KUZ", "Kroket pro děti", "Čtyři paličky, čtyři koule, deset branek.", 410, 990, 3, None, (OUTDOOR,), 5, 7),
     ("KUZ-9", "Kuželky zvířátka", "Devět kuželek a dvě koule.", 230, 579, 6, None, (OUTDOOR, GIFTS), 5, 18),
     ("SAN-MINI", "Sáňky pro panenky", "Ohýbaný buk, délka 40 cm.", 260, 649, 5, None, (OUTDOOR,), 12, 15),
     ("KUC-SPOR", "Sporák s troubou", "Otočné knoflíky, výška 48 cm.", 980, 2390, 3, None, (KITCHEN,), 5, 5),
@@ -144,7 +144,7 @@ def seed() -> None:
                 )
             if day == 25:
                 clock.move_to(day + 0.5)
-                counts = [(ids["KUZ-9"], 16), (ids["KRO-KUZ"], 16), (ids["HOU-ZAV"], 21)]
+                counts = [(ids["KUZ-9"], 16), (ids["KRO-KUZ"], 7), (ids["HOU-ZAV"], 21)]
                 services.stock.stocktake(
                     garage, [StockLine(p, q) for p, q in counts], "Podzimní inventura garáže"
                 )
@@ -165,10 +165,10 @@ def seed() -> None:
         cancelled = services.orders.create(customers[3], [OrderLine(ids["STA-HRAD"], 1)])
         services.orders.cancel(cancelled.id, "Zákazník si to rozmyslel")
 
-        # Rozpracované objednávky. V Hradci jsou jen dva krokety, půjde ze dvou skladů.
+        # Rozpracované objednávky. Devět kroketů žádný sklad sám nemá, půjde ze dvou.
         clock.move_to(3)
         split = services.orders.create(
-            customers[5], [OrderLine(ids["KRO-KUZ"], 6)], "Pro tři třídy"
+            customers[5], [OrderLine(ids["KRO-KUZ"], 9)], "Pro tři třídy"
         )
         services.orders.pay(split.id)
         # Ježek je na skladě, ale celý zamluvený: prodat už nejde.
